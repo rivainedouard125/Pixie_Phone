@@ -12,8 +12,8 @@ export default function Reviews() {
   const featured = reviews[0];
 
   return (
-    <section className="section section-white" id="avis">
-      <div className="wrap">
+    <section className="section" id="avis">
+      <div className="wrap section-card">
         <h2>Avis Google</h2>
         <p className="section-intro">
           La confiance des habitants des Pennes-Mirabeau et du Pays d’Aix.

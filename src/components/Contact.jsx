@@ -2,8 +2,8 @@ import { business } from '../data/pixiephone.ts';
 
 export default function Contact() {
   return (
-    <section className="section section-soft" id="contact">
-      <div className="wrap">
+    <section className="section" id="contact">
+      <div className="wrap section-card">
         <h2>Horaires, adresse & contact</h2>
         <p className="section-intro">
           Ouvert du lundi au samedi, de 8h00 à 18h00. Fermé le dimanche.

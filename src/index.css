@@ -26,14 +26,40 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
+  background:
+    radial-gradient(ellipse 80% 42% at 8% 0%, rgba(196, 30, 36, 0.10), transparent 58%),
+    radial-gradient(ellipse 62% 38% at 96% 8%, rgba(214, 132, 126, 0.13), transparent 56%),
+    radial-gradient(ellipse 54% 36% at 70% 48%, rgba(196, 30, 36, 0.045), transparent 62%),
+    radial-gradient(ellipse 50% 34% at 12% 88%, rgba(214, 132, 126, 0.08), transparent 60%),
+    linear-gradient(180deg, #fbf6f4 0%, #faf9f7 42%, #f7f3f1 100%);
 }
 
 body {
+  position: relative;
   font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  background: var(--canvas);
+  background: transparent;
   color: var(--text);
   line-height: 1.55;
   font-size: 1.02rem;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(168, 52, 56, 0.22) 1.15px, transparent 1.3px);
+  background-size: 18px 18px;
+  opacity: 0.5;
+}
+
+#root,
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 img {
@@ -180,25 +206,8 @@ a {
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   padding: 22px 0 28px;
-  background:
-    radial-gradient(ellipse 72% 58% at 8% 0%, rgba(196, 30, 36, 0.11), transparent 58%),
-    radial-gradient(ellipse 58% 52% at 96% 12%, rgba(214, 132, 126, 0.14), transparent 56%),
-    radial-gradient(ellipse 46% 40% at 62% 100%, rgba(196, 30, 36, 0.05), transparent 62%),
-    var(--canvas);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(rgba(168, 52, 56, 0.28) 1.15px, transparent 1.3px);
-  background-size: 18px 18px;
-  opacity: 0.55;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 92%);
+  background: transparent;
 }
 
 .hero-grid {
@@ -242,15 +251,39 @@ h2 {
 }
 
 .lead {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
-.trust-strip-line {
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.45;
-  margin-bottom: 16px;
+.trust-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0.625rem;
+  margin: 0 0 22px;
+}
+
+.trust-strip li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.trust-strip svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: #64748b;
+}
+
+.trust-strip span {
+  min-width: 0;
 }
 
 .hero-actions,
@@ -277,25 +310,16 @@ h2 {
 }
 
 .section {
-  padding: 42px 0;
+  padding: 18px 0;
+  background: transparent;
 }
 
-.section-white {
-  background:
-    radial-gradient(ellipse 48% 42% at 100% 0%, rgba(196, 30, 36, 0.045), transparent 62%),
-    var(--white);
-}
-
-.section-soft {
-  background:
-    radial-gradient(ellipse 46% 40% at 0% 100%, rgba(196, 30, 36, 0.055), transparent 60%),
-    var(--canvas);
-}
-
-.section-accent {
-  background:
-    radial-gradient(ellipse 55% 50% at 88% 20%, rgba(196, 30, 36, 0.08), transparent 58%),
-    var(--accent);
+.section-card {
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 24px;
 }
 
 .section-intro {
@@ -311,24 +335,21 @@ h2 {
 .faq-item,
 .legal-box {
   background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.bonus-card,
-.parts,
+.bonus-card.section-card,
+.parts.section-card,
+.wrap.section-card {
+  padding: 24px;
+}
+
 .contact-card,
 .faq-item,
 .legal-box {
   padding: 20px;
-}
-
-.bonus-amount {
-  color: var(--red);
-  font-size: 2rem;
-  font-weight: 800;
-  margin: 2px 0 8px;
 }
 
 .bonus-layout,
@@ -572,8 +593,7 @@ h2 {
 }
 
 .site-footer {
-  background: var(--white);
-  border-top: 1px solid var(--line);
+  background: transparent;
   padding: 28px 0 96px;
 }
 
@@ -637,15 +657,15 @@ h2 {
   .nav-desktop {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
   }
 
   .nav-desktop a {
     color: var(--text);
     text-decoration: none;
     font-weight: 650;
-    font-size: 0.94rem;
-    padding: 8px 10px;
+    font-size: 0.9rem;
+    padding: 8px 8px;
     border-radius: 10px;
   }
 
@@ -663,8 +683,27 @@ h2 {
     font-size: 2.45rem;
   }
 
+  .lead {
+    margin-bottom: 20px;
+  }
+
+  .trust-strip {
+    margin-bottom: 24px;
+  }
+
   .hero {
-    padding: 48px 0 56px;
+    padding: 48px 0 36px;
+  }
+
+  .section {
+    padding: 16px 0;
+  }
+
+  .section-card,
+  .bonus-card.section-card,
+  .parts.section-card,
+  .wrap.section-card {
+    padding: 32px;
   }
 
   .hero-grid,
@@ -711,6 +750,18 @@ h2 {
 
   .site-footer {
     padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .trust-strip {
+    column-gap: 0.875rem;
+    row-gap: 0.625rem;
+  }
+
+  .trust-strip li {
+    font-size: 0.8125rem;
+    gap: 6px;
   }
 }
 

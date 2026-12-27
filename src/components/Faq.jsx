@@ -2,8 +2,8 @@ import { faqs } from '../data/pixiephone.ts';
 
 export default function Faq() {
   return (
-    <section className="section section-white" id="faq">
-      <div className="wrap">
+    <section className="section" id="faq">
+      <div className="wrap section-card">
         <h2>Questions fréquentes</h2>
         <div className="faq-list">
           {faqs.map((item) => (

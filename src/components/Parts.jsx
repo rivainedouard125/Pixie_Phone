@@ -2,8 +2,8 @@ import { business, smsParts } from '../data/pixiephone.ts';
 
 export default function Parts() {
   return (
-    <section className="section section-soft" id="pieces">
-      <div className="wrap parts card">
+    <section className="section" id="pieces">
+      <div className="wrap parts card section-card">
         <div className="parts-layout">
           <div>
             <h2>Pièces détachées sur commande</h2>
