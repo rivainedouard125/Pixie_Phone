@@ -81,6 +81,100 @@ export function PerkIcon({ name }) {
   );
 }
 
+const deviceStroke = {
+  width: 28,
+  height: 28,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.7,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+};
+
+export function DeviceIcon({ name }) {
+  if (name === 'tablet') {
+    return (
+      <svg {...deviceStroke}>
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+    );
+  }
+  if (name === 'laptop') {
+    return (
+      <svg {...deviceStroke}>
+        <rect x="4" y="5" width="16" height="11" rx="1.5" />
+        <path d="M2 19h20" />
+      </svg>
+    );
+  }
+  if (name === 'console') {
+    return (
+      <svg {...deviceStroke}>
+        <rect x="3" y="8" width="18" height="9" rx="3" />
+        <path d="M8 12.5h3M9.5 11v3" />
+        <circle cx="16" cy="11.5" r="0.7" fill="currentColor" />
+        <circle cx="17.6" cy="13.4" r="0.7" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === 'drone') {
+    return (
+      <svg {...deviceStroke}>
+        <circle cx="6" cy="7" r="2.2" />
+        <circle cx="18" cy="7" r="2.2" />
+        <circle cx="6" cy="17" r="2.2" />
+        <circle cx="18" cy="17" r="2.2" />
+        <path d="M8 8.5 10.5 11M16 8.5 13.5 11M8 15.5 10.5 13M16 15.5 13.5 13" />
+        <rect x="10" y="10.5" width="4" height="3" rx="0.8" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...deviceStroke}>
+      <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
+      <path d="M11 18.5h2" />
+    </svg>
+  );
+}
+
+export function PartIcon({ name }) {
+  if (name === 'battery') {
+    return (
+      <svg {...deviceStroke}>
+        <rect x="3" y="8" width="16" height="8" rx="1.6" />
+        <path d="M19 10.5h2v3h-2" />
+        <path d="M7 12h6" />
+      </svg>
+    );
+  }
+  if (name === 'camera') {
+    return (
+      <svg {...deviceStroke}>
+        <path d="M4 8h3l1.4-2h7.2L17 8h3v11H4z" />
+        <circle cx="12" cy="13.2" r="3.1" />
+      </svg>
+    );
+  }
+  if (name === 'shop') {
+    return (
+      <svg {...deviceStroke}>
+        <path d="M4 10h16v9H4z" />
+        <path d="M3 10 5 5h14l2 5" />
+        <path d="M10 19v-5h4v5" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...deviceStroke}>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M9 7h6" />
+    </svg>
+  );
+}
+
 export function PillIcon({ name }) {
   const common = {
     width: 16,

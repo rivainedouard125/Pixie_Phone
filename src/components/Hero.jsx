@@ -59,7 +59,7 @@ export default function Hero() {
               Appeler le {business.phoneDisplay}
             </a>
             <a className="text-link" href="#tarifs">
-              Voir les tarifs
+              Estimer un tarif
             </a>
           </div>
         </div>

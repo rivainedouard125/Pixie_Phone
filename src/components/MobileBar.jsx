@@ -7,7 +7,7 @@ export default function MobileBar() {
         Appeler
       </a>
       <a className="btn btn-outline" href={smsQuote}>
-        SMS / Devis
+        SMS
       </a>
     </div>
   );
