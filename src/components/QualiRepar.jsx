@@ -2,7 +2,7 @@ import { qualiReparItems } from '../data/pixiephone.ts';
 
 export default function QualiRepar() {
   return (
-    <section className="section section-soft bonus" id="bonus">
+    <section className="section section-accent bonus" id="bonus">
       <div className="wrap">
         <div className="bonus-card">
           <div className="bonus-layout">

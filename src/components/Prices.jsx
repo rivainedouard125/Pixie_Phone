@@ -42,17 +42,16 @@ export default function Prices() {
             hidden={active !== tab.id}
           >
             {tab.note ? <p className="price-note">{tab.note}</p> : null}
-            {tab.rows
-              ? tab.rows.map((row) => (
+            {tab.rows ? (
+              <div className="price-list">
+                {tab.rows.map((row) => (
                   <div className="price-row" key={row.label}>
-                    <span className="price-model">
-                      <span>{row.label}</span>
-                      {row.detail ? <small>{row.detail}</small> : null}
-                    </span>
-                    <strong className="price-value">{row.price}</strong>
+                    <span>{row.label}</span>
+                    <strong>{row.price}</strong>
                   </div>
-                ))
-              : null}
+                ))}
+              </div>
+            ) : null}
             {tab.paragraphs ? (
               <div className="price-copy">
                 {tab.paragraphs.map((text) => (

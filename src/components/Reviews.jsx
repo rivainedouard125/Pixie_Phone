@@ -1,62 +1,76 @@
 import { business, googleRating, reviews } from '../data/pixiephone.ts';
-import { GoogleG, Stars } from './Icons.jsx';
+import { GoogleG, PerkIcon, Stars } from './Icons.jsx';
+
+const perks = [
+  { icon: 'diag', label: 'Diagnostic & devis gratuit' },
+  { icon: 'phone', label: 'Prêt de téléphone' },
+  { icon: 'home', label: 'Déplacement possible' },
+  { icon: 'card', label: 'CB · Visa · Mastercard · PayPal' },
+];
 
 export default function Reviews() {
+  const featured = reviews[0];
+
   return (
     <section className="section section-white" id="avis">
       <div className="wrap">
         <h2>Avis Google</h2>
         <p className="section-intro">
-          Les clients notent Pixie Phone {googleRating.score} / 5 sur Google.
+          La confiance des habitants des Pennes-Mirabeau et du Pays d’Aix.
         </p>
 
-        <div className="google-summary">
-          <GoogleG size={36} />
-          <div>
-            <p className="google-score">
-              {googleRating.score} / 5
-            </p>
+        <div className="reviews-band">
+          <div className="reviews-score">
+            <div className="reviews-score-top">
+              <GoogleG size={32} />
+              <p className="google-score">{googleRating.score}</p>
+            </div>
             <Stars />
             <p className="google-count">{googleRating.reviewCount} avis sur Google</p>
-          </div>
-        </div>
-
-        <div className="reviews-layout">
-          {reviews.map((review) => (
-            <blockquote className="review-card" key={review.author}>
-              <Stars />
-              <p>“{review.quote}”</p>
-              <footer>
-                {review.author}
-                <span>{review.source}</span>
-              </footer>
-            </blockquote>
-          ))}
-
-          <aside className="trust-card">
-            <h3>Ce que les clients retiennent</h3>
-            <ul>
-              <li>Note Google {googleRating.score} / 5</li>
-              <li>Réparations rapides</li>
-              <li>Devis gratuit</li>
-            </ul>
+            <p className="reviews-trust-line">
+              La confiance des habitants des Pennes-Mirabeau et du Pays d’Aix.
+            </p>
             <a
-              className="btn btn-outline"
+              className="btn btn-red"
               href={business.googleReviewsUrl}
               target="_blank"
               rel="noreferrer"
             >
-              Voir tous les avis sur Google Maps
+              Lire les {googleRating.reviewCount} avis sur Google Maps
             </a>
-          </aside>
+          </div>
+
+          {featured ? (
+            <blockquote className="review-card">
+              <Stars />
+              <p>“{featured.quote}”</p>
+              <footer>
+                {featured.author}
+                <span>{featured.source}</span>
+              </footer>
+            </blockquote>
+          ) : null}
         </div>
 
-        <div className="trust-strip">
-          <div>Diagnostic & devis gratuit</div>
-          <div>Prêt de téléphone</div>
-          <div>Déplacement possible</div>
-          <div>{business.payments}</div>
-        </div>
+        {reviews.slice(1).map((review) => (
+          <blockquote className="review-card review-card-extra" key={review.author}>
+            <Stars />
+            <p>“{review.quote}”</p>
+            <footer>
+              {review.author}
+              <span>{review.source}</span>
+            </footer>
+          </blockquote>
+        ))}
+
+        <ul className="perk-strip">
+          {perks.map((perk) => (
+            <li key={perk.label}>
+              <PerkIcon name={perk.icon} />
+              <span>{perk.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -36,6 +36,51 @@ export function Stars() {
   );
 }
 
+export function PerkIcon({ name }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': true,
+  };
+
+  if (name === 'phone') {
+    return (
+      <svg {...common}>
+        <rect x="7" y="3" width="10" height="18" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+    );
+  }
+  if (name === 'home') {
+    return (
+      <svg {...common}>
+        <path d="M4 11.5 12 5l8 6.5" />
+        <path d="M7 10.5V19h10v-8.5" />
+      </svg>
+    );
+  }
+  if (name === 'card') {
+    return (
+      <svg {...common}>
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <path d="M3 10h18" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="11" cy="11" r="6" />
+      <path d="M20 20l-3.5-3.5" />
+    </svg>
+  );
+}
+
 export function PillIcon({ name }) {
   const common = {
     width: 16,

@@ -53,12 +53,8 @@ export const navLinks = [
   { href: '#contact', label: 'Horaires & Contact' },
 ] as const;
 
-export const trustPills = [
-  { icon: 'star', label: '5,0 / 5 · 345 avis Google' },
-  { icon: 'badge', label: 'Label QualiRépar (-25 €)' },
-  { icon: 'clock', label: 'Lun–Sam 8h–18h' },
-  { icon: 'check', label: 'Devis gratuit' },
-] as const;
+export const trustLine =
+  '★ 5,0 (345 avis Google) · Label QualiRépar -25 € · Devis gratuit · Lun–Sam 8h–18h';
 
 export type PriceRow = {
   label: string;
@@ -78,19 +74,19 @@ export const priceTabs: PriceTab[] = [
   {
     id: 'ecrans',
     label: 'Écrans iPhone',
-    note: 'Grade AAA+ ou Qualité Originale Apple au choix — pose comprise.',
+    note: 'Pose comprise · Écran Grade AAA+ ou Qualité Originale Apple au choix.',
     rows: [
-      { label: 'iPhone 6 / 7 / 8', detail: 'Pose comprise', price: '40 €' },
-      { label: 'iPhone X / XS / XS Max', detail: 'Pose comprise', price: '50 €' },
-      { label: 'iPhone XR / 11', detail: 'Pose comprise', price: '60 €' },
-      { label: 'iPhone 11 Pro / Pro Max', detail: 'Pose comprise', price: 'à partir de 65 €' },
-      { label: 'iPhone 12 / 12 Pro / 12 Pro Max', detail: 'Pose comprise', price: 'à partir de 65 €' },
-      { label: 'iPhone 13 / 13 Pro / 13 Pro Max', detail: 'Pose comprise', price: 'à partir de 70 €' },
-      { label: 'iPhone 14 / 14 Plus', detail: 'Pose comprise', price: 'à partir de 70 €' },
-      { label: 'iPhone 14 Pro / 14 Pro Max', detail: 'Pose comprise', price: 'à partir de 100 €' },
-      { label: 'iPhone 15 / 15 Plus', detail: 'Pose comprise', price: 'à partir de 90 €' },
-      { label: 'iPhone 15 Pro / 15 Pro Max', detail: 'Pose comprise', price: 'à partir de 100 €' },
-      { label: 'iPhone 16 / 17 & autres modèles', detail: 'Diagnostic gratuit', price: 'Sur devis gratuit' },
+      { label: 'iPhone 6 / 7 / 8', price: '40 €' },
+      { label: 'iPhone X / XS / XS Max', price: '50 €' },
+      { label: 'iPhone XR / 11', price: '60 €' },
+      { label: 'iPhone 11 Pro / Pro Max', price: 'à partir de 65 €' },
+      { label: 'iPhone 12 / 12 Pro / 12 Pro Max', price: 'à partir de 65 €' },
+      { label: 'iPhone 13 / 13 Pro / 13 Pro Max', price: 'à partir de 70 €' },
+      { label: 'iPhone 14 / 14 Plus', price: 'à partir de 70 €' },
+      { label: 'iPhone 14 Pro / 14 Pro Max', price: 'à partir de 100 €' },
+      { label: 'iPhone 15 / 15 Plus', price: 'à partir de 90 €' },
+      { label: 'iPhone 15 Pro / 15 Pro Max', price: 'à partir de 100 €' },
+      { label: 'iPhone 16 / 17 & autres modèles', price: 'Sur devis gratuit' },
     ],
   },
   {
@@ -98,9 +94,9 @@ export const priceTabs: PriceTab[] = [
     label: 'Vitre arrière iPhone',
     note: 'Remplacement de la vitre arrière.',
     rows: [
-      { label: 'iPhone X / XR / 11', detail: 'Vitre arrière', price: '70 €' },
-      { label: 'iPhone 12 / 13 / 14', detail: 'Vitre arrière', price: '80 €' },
-      { label: 'iPhone 13 Pro Max / 14 Pro Max', detail: 'Vitre arrière', price: '120 €' },
+      { label: 'iPhone X / XR / 11', price: '70 €' },
+      { label: 'iPhone 12 / 13 / 14', price: '80 €' },
+      { label: 'iPhone 13 Pro Max / 14 Pro Max', price: '120 €' },
     ],
   },
   {
@@ -108,10 +104,10 @@ export const priceTabs: PriceTab[] = [
     label: 'Batterie iPhone',
     note: 'Remplacement de batterie.',
     rows: [
-      { label: 'iPhone Série 6 à 8', detail: 'Batterie', price: '25 €' },
-      { label: 'iPhone Série X / XR / 11', detail: 'Batterie', price: '30 €' },
-      { label: 'iPhone Séries 12 / 13 / 14', detail: 'Batterie', price: '35 €' },
-      { label: 'Modèles plus récents', detail: 'Diagnostic gratuit', price: 'Sur devis gratuit' },
+      { label: 'iPhone Série 6 à 8', price: '25 €' },
+      { label: 'iPhone Série X / XR / 11', price: '30 €' },
+      { label: 'iPhone Séries 12 / 13 / 14', price: '35 €' },
+      { label: 'Modèles plus récents', price: 'Sur devis gratuit' },
     ],
   },
   {
