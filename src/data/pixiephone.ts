@@ -48,13 +48,14 @@ export const smsParts =
 
 export const navLinks = [
   { href: '#tarifs', label: 'Tarifs' },
-  { href: '#bonus', label: 'Bonus -25 €' },
+  { href: '#qualirepar', label: 'QualiRépar' },
   { href: '#pieces', label: 'Pièces détachées' },
-  { href: '#contact', label: 'Horaires & Contact' },
+  { href: '#avis', label: 'Avis' },
+  { href: '#contact', label: 'Contact' },
 ] as const;
 
 export const trustLine =
-  '★ 5,0 (345 avis Google) · Label QualiRépar -25 € · Devis gratuit · Lun–Sam 8h–18h';
+  '★ 5,0 (345 avis Google) · Label QualiRépar · Devis gratuit · Lun–Sam 8h–18h';
 
 export type PriceRow = {
   label: string;
@@ -142,9 +143,9 @@ export const qualiReparItems = [
 
 export const faqs = [
   {
-    question: 'Comment fonctionne le Bonus Réparation de -25 € ?',
+    question: 'Que signifie le label QualiRépar ?',
     answer:
-      'Pixie Phone est réparateur labellisé QualiRépar. Sur les réparations éligibles (écran, batterie, connecteur de charge, caméra, boutons, micro-soudure, son, Face ID, WiFi/Bluetooth…), 25 € sont déduits directement de votre facture. Vous n’avez aucune paperasse à faire de votre côté.',
+      'Pixie Phone est réparateur labellisé QualiRépar, partenaire Ecosystem et EcoLogic. Cette certification officielle atteste d’un atelier certifié, de pièces testées et d’une réparation durable et éco-responsable.',
   },
   {
     question: 'Combien de temps dure une réparation ?',
