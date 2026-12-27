@@ -178,11 +178,32 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 22px 0 28px;
-  background: var(--canvas);
+  background:
+    radial-gradient(ellipse 72% 58% at 8% 0%, rgba(196, 30, 36, 0.11), transparent 58%),
+    radial-gradient(ellipse 58% 52% at 96% 12%, rgba(214, 132, 126, 0.14), transparent 56%),
+    radial-gradient(ellipse 46% 40% at 62% 100%, rgba(196, 30, 36, 0.05), transparent 62%),
+    var(--canvas);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(168, 52, 56, 0.28) 1.15px, transparent 1.3px);
+  background-size: 18px 18px;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 92%);
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 18px;
 }
@@ -260,15 +281,21 @@ h2 {
 }
 
 .section-white {
-  background: var(--white);
+  background:
+    radial-gradient(ellipse 48% 42% at 100% 0%, rgba(196, 30, 36, 0.045), transparent 62%),
+    var(--white);
 }
 
 .section-soft {
-  background: var(--canvas);
+  background:
+    radial-gradient(ellipse 46% 40% at 0% 100%, rgba(196, 30, 36, 0.055), transparent 60%),
+    var(--canvas);
 }
 
 .section-accent {
-  background: var(--accent);
+  background:
+    radial-gradient(ellipse 55% 50% at 88% 20%, rgba(196, 30, 36, 0.08), transparent 58%),
+    var(--accent);
 }
 
 .section-intro {
