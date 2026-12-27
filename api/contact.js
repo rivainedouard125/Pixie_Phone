@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { nom, email, tel, adresse, cpVille, typeProduit, produit, marque, modele, imei, etat, panne } = req.body;
+  const { nom, email, tel, adresse, cpVille, typeProduit, produit, marque, modele, etat, panne } = req.body;
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
