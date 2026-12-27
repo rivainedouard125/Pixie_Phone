@@ -12,16 +12,26 @@ export const business = {
   website: 'https://www.pixiephone.fr/',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=626+Chemin+des+Pinchinades+Le+Clos+Julio+B%C3%A2t+C+13170+Les+Pennes-Mirabeau',
+  googleReviewsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Pixie+Phone+Les+Pennes-Mirabeau',
   hours: [
-    { days: 'Lundi – Vendredi', time: '9h00 – 20h00' },
-    { days: 'Samedi – Dimanche', time: '9h00 – 17h00' },
+    { days: 'Lundi – Samedi', time: '8h00 – 18h00' },
+    { days: 'Dimanche', time: 'Fermé' },
   ],
+  hoursShort: 'Lun–Sam 8h–18h',
   payments: 'CB, Visa, Mastercard, PayPal',
   perks: [
     'Diagnostic et devis gratuit',
     'Prêt de téléphone',
     'Déplacement possible',
   ],
+} as const;
+
+export const googleRating = {
+  score: '5,0',
+  scoreValue: 5,
+  reviewCount: 345,
+  reviewCountLabel: '345 avis Google',
 } as const;
 
 export const smsQuote =
@@ -44,14 +54,15 @@ export const navLinks = [
 ] as const;
 
 export const trustPills = [
-  '250+ avis 5★ Google',
-  'Label QualiRépar (-25 €)',
-  'Ouvert 7j/7',
-  'Devis gratuit',
+  { icon: 'star', label: '5,0 / 5 · 345 avis Google' },
+  { icon: 'badge', label: 'Label QualiRépar (-25 €)' },
+  { icon: 'clock', label: 'Lun–Sam 8h–18h' },
+  { icon: 'check', label: 'Devis gratuit' },
 ] as const;
 
 export type PriceRow = {
   label: string;
+  detail?: string;
   price: string;
 };
 
@@ -69,41 +80,44 @@ export const priceTabs: PriceTab[] = [
     label: 'Écrans iPhone',
     note: 'Grade AAA+ ou Qualité Originale Apple au choix — pose comprise.',
     rows: [
-      { label: 'iPhone 6 / 7 / 8', price: '40 €' },
-      { label: 'iPhone X / XS / XS Max', price: '50 €' },
-      { label: 'iPhone XR / 11', price: '60 €' },
-      { label: 'iPhone 11 Pro / Pro Max', price: 'à partir de 65 €' },
-      { label: 'iPhone 12 / 12 Pro / 12 Pro Max', price: 'à partir de 65 €' },
-      { label: 'iPhone 13 / 13 Pro / 13 Pro Max', price: 'à partir de 70 €' },
-      { label: 'iPhone 14 / 14 Plus', price: 'à partir de 70 €' },
-      { label: 'iPhone 14 Pro / 14 Pro Max', price: 'à partir de 100 €' },
-      { label: 'iPhone 15 / 15 Plus', price: 'à partir de 90 €' },
-      { label: 'iPhone 15 Pro / 15 Pro Max', price: 'à partir de 100 €' },
-      { label: 'iPhone 16 / 17 & autres modèles', price: 'Sur devis gratuit' },
+      { label: 'iPhone 6 / 7 / 8', detail: 'Pose comprise', price: '40 €' },
+      { label: 'iPhone X / XS / XS Max', detail: 'Pose comprise', price: '50 €' },
+      { label: 'iPhone XR / 11', detail: 'Pose comprise', price: '60 €' },
+      { label: 'iPhone 11 Pro / Pro Max', detail: 'Pose comprise', price: 'à partir de 65 €' },
+      { label: 'iPhone 12 / 12 Pro / 12 Pro Max', detail: 'Pose comprise', price: 'à partir de 65 €' },
+      { label: 'iPhone 13 / 13 Pro / 13 Pro Max', detail: 'Pose comprise', price: 'à partir de 70 €' },
+      { label: 'iPhone 14 / 14 Plus', detail: 'Pose comprise', price: 'à partir de 70 €' },
+      { label: 'iPhone 14 Pro / 14 Pro Max', detail: 'Pose comprise', price: 'à partir de 100 €' },
+      { label: 'iPhone 15 / 15 Plus', detail: 'Pose comprise', price: 'à partir de 90 €' },
+      { label: 'iPhone 15 Pro / 15 Pro Max', detail: 'Pose comprise', price: 'à partir de 100 €' },
+      { label: 'iPhone 16 / 17 & autres modèles', detail: 'Diagnostic gratuit', price: 'Sur devis gratuit' },
     ],
   },
   {
     id: 'vitre',
     label: 'Vitre arrière iPhone',
+    note: 'Remplacement de la vitre arrière.',
     rows: [
-      { label: 'iPhone X / XR / 11', price: '70 €' },
-      { label: 'iPhone 12 / 13 / 14', price: '80 €' },
-      { label: 'iPhone 13 Pro Max / 14 Pro Max', price: '120 €' },
+      { label: 'iPhone X / XR / 11', detail: 'Vitre arrière', price: '70 €' },
+      { label: 'iPhone 12 / 13 / 14', detail: 'Vitre arrière', price: '80 €' },
+      { label: 'iPhone 13 Pro Max / 14 Pro Max', detail: 'Vitre arrière', price: '120 €' },
     ],
   },
   {
     id: 'batterie',
     label: 'Batterie iPhone',
+    note: 'Remplacement de batterie.',
     rows: [
-      { label: 'iPhone Série 6 à 8', price: '25 €' },
-      { label: 'iPhone Série X / XR / 11', price: '30 €' },
-      { label: 'iPhone Séries 12 / 13 / 14', price: '35 €' },
-      { label: 'Modèles plus récents', price: 'Sur devis gratuit' },
+      { label: 'iPhone Série 6 à 8', detail: 'Batterie', price: '25 €' },
+      { label: 'iPhone Série X / XR / 11', detail: 'Batterie', price: '30 €' },
+      { label: 'iPhone Séries 12 / 13 / 14', detail: 'Batterie', price: '35 €' },
+      { label: 'Modèles plus récents', detail: 'Diagnostic gratuit', price: 'Sur devis gratuit' },
     ],
   },
   {
     id: 'autres',
-    label: 'Toutes marques & Autres appareils',
+    label: 'Autres marques',
+    note: 'Toutes marques et autres appareils — tarif sur devis gratuit.',
     paragraphs: [
       'Samsung, Huawei, Oppo, Google Pixel, Xiaomi, etc. : écrans, batteries, connecteurs de charge, caméras, micro-soudure, Face ID, audio.',
       'Nous réparons aussi les iPad et tablettes, Nintendo Switch, Apple Watch, ordinateurs, et les drones.',
@@ -153,8 +167,18 @@ export const faqs = [
   },
 ] as const;
 
-export const facebookReview = {
-  quote:
-    'Super service chez Pixie Phone ! Mon téléphone a été réparé rapidement et fonctionne comme neuf. Le réparateur est professionnel, à l’écoute et les prix sont très raisonnables.',
-  author: 'Angéline S.',
-} as const;
+export type Review = {
+  author: string;
+  quote: string;
+  source: string;
+};
+
+// Ajoutez ici 2 ou 3 avis Google Maps supplémentaires, sans inventer de citation.
+export const reviews: Review[] = [
+  {
+    author: 'Angéline S.',
+    quote:
+      'Super service chez Pixie Phone ! Mon téléphone a été réparé rapidement et fonctionne comme neuf. Le réparateur est professionnel, à l’écoute et les prix sont très raisonnables. Je recommande vivement !',
+    source: 'Avis client',
+  },
+];

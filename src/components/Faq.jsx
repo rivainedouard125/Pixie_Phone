@@ -2,7 +2,7 @@ import { faqs } from '../data/pixiephone.ts';
 
 export default function Faq() {
   return (
-    <section className="section" id="faq">
+    <section className="section section-white" id="faq">
       <div className="wrap">
         <h2>Questions fréquentes</h2>
         <div className="faq-list">

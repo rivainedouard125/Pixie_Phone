@@ -2,8 +2,8 @@ import { business, smsParts } from '../data/pixiephone.ts';
 
 export default function Parts() {
   return (
-    <section className="section" id="pieces">
-      <div className="wrap parts">
+    <section className="section section-soft" id="pieces">
+      <div className="wrap parts card">
         <div className="parts-layout">
           <div>
             <h2>Pièces détachées sur commande</h2>
@@ -14,7 +14,7 @@ export default function Parts() {
               composants. Envoyez-nous simplement le modèle de votre appareil par
               SMS ou appelez-nous pour connaître le prix et la disponibilité.
             </p>
-            <div className="stack-actions" style={{ marginTop: 16 }}>
+            <div className="stack-actions parts-actions">
               <a className="btn btn-red" href={smsParts}>
                 Envoyer un SMS
               </a>

@@ -1,10 +1,11 @@
 import { business, trustPills } from '../data/pixiephone.ts';
+import { PillIcon } from './Icons.jsx';
 
 export default function Hero() {
   return (
     <section className="hero" id="haut">
       <div className="wrap hero-grid">
-        <div>
+        <div className="hero-copy">
           <p className="kicker">Pixie Phone · Les Pennes-Mirabeau</p>
           <h1>Votre téléphone cassé ? On le répare rapidement aux Pennes-Mirabeau.</h1>
           <p className="lead">
@@ -13,8 +14,9 @@ export default function Hero() {
           </p>
           <ul className="pills">
             {trustPills.map((pill) => (
-              <li className="pill" key={pill}>
-                {pill}
+              <li className="pill" key={pill.label}>
+                <PillIcon name={pill.icon} />
+                {pill.label}
               </li>
             ))}
           </ul>
