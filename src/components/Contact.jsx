@@ -4,11 +4,9 @@ export default function Contact() {
   return (
     <section className="section" id="contact">
       <div className="wrap section-card">
-        <h2>Horaires, adresse & contact</h2>
-        <p className="section-intro">
-          Ouvert du lundi au samedi, de 8h00 à 18h00. Fermé le dimanche.
-        </p>
-        <div className="contact-grid">
+        <h2>Horaires, Adresse & Accès</h2>
+        <p className="section-intro">{business.hoursAccess}</p>
+        <div className="contact-grid access-grid">
           <div className="contact-card">
             <h3>Adresse</h3>
             <p>
@@ -17,22 +15,10 @@ export default function Contact() {
               {business.city}
             </p>
             <p className="section-intro">{business.areaHint}</p>
+            <p className="access-hours">{business.hoursAccess}</p>
             <a className="btn btn-red" href={business.mapsUrl} target="_blank" rel="noreferrer">
-              Ouvrir dans Google Maps
+              Itinéraire Google Maps
             </a>
-          </div>
-          <div className="contact-card">
-            <h3>Horaires</h3>
-            <table className="hours-table">
-              <tbody>
-                {business.hours.map((row) => (
-                  <tr key={row.days}>
-                    <th scope="row">{row.days}</th>
-                    <td>{row.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
             <ul className="contact-list">
               <li>
                 Téléphone :{' '}
@@ -48,6 +34,16 @@ export default function Contact() {
                 </a>
               </li>
             </ul>
+          </div>
+          <div className="map-card">
+            <iframe
+              className="mini-map"
+              title="Carte Pixie Phone, 626 Chemin des Pinchinades, Les Pennes-Mirabeau"
+              src={business.mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>

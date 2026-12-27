@@ -23,7 +23,8 @@ Pixie Phone est un atelier de réparation de quartier pour les particuliers. Dia
 - Batterie iPhone
 - Réparation Samsung, Huawei, Oppo, Google Pixel, Xiaomi et autres marques
 - iPad, tablettes, Nintendo Switch, Apple Watch, ordinateurs, drones
-- Pièces détachées sur commande pour réparation soi-même
+- Pièces détachées DIY sur commande : le client indique marque, modèle, pièce et qualité, puis demande le tarif par SMS ou e-mail
+- Estimateur de tarif en deux clics, avec la grille tarifaire complète disponible sur la page
 
 ## Pages
 
