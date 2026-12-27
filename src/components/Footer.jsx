@@ -1,45 +1,37 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import './Footer.css';
+import { business } from '../data/pixiephone.ts';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer-content">
-        <div className="footer-info">
-          <img src="/assets/logo.png" alt="Pixie Phone Logo" className="footer-logo" />
-          <p>Expert en réparation de téléphones et ordinateurs situé en France. Pièces premium et service professionnel.</p>
-        </div>
-        <div className="footer-links">
-          <h3>Liens Rapides</h3>
-          <ul>
-            <li><Link to="/">Accueil</Link></li>
-            <li><Link to="/store">Boutique</Link></li>
-            <li><Link to="/services">Services</Link></li>
-            <li><Link to="/about">À propos</Link></li>
-            <li><Link to="/terms">CGV Réparation</Link></li>
-
-          </ul>
-        </div>
-        <div className="footer-contact">
-          <h3>Contactez-nous</h3>
-          <p>📍 Chemin des Pinchinades, 13170 Les Pennes-Mirabeau</p>
-          <p>📞 06.15.32.16.82</p>
-          <p>✉️ pixiephone@free.fr</p>
-        </div>
-        <div className="footer-hours">
-          <h3>Horaires</h3>
-          <p>Lun - Ven: 09:00 - 20:00</p>
-          <p>Sam - Dim: 09:00 - 17:00</p>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <div className="container">
-          <p>&copy; 2024 Pixie Phone. Tous droits réservés.</p>
-        </div>
+    <footer className="site-footer">
+      <div className="wrap footer-inner">
+        <img
+          src="/images/logo-pixie-phone.png"
+          alt="Pixie Phone"
+          width="160"
+          height="30"
+        />
+        <p>
+          {business.addressLine}, {business.city}
+          <br />
+          {business.phoneDisplay} · {business.email}
+        </p>
+        <details className="legal-box" id="mentions">
+          <summary>Mentions légales</summary>
+          <p>
+            Éditeur : Pixie Phone, {business.addressLine}, {business.city}.
+            Téléphone : {business.phoneDisplay}. E-mail : {business.email}.
+          </p>
+          <p>
+            Directeur de la publication : Pixie Phone. Hébergement : Vercel Inc.,
+            440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.
+          </p>
+          <p>
+            TVA non applicable, art. 293 B du CGI. Les prix affichés sont
+            indicatifs et confirmés par un devis gratuit avant réparation.
+          </p>
+          <p>© {new Date().getFullYear()} Pixie Phone. Tous droits réservés.</p>
+        </details>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
